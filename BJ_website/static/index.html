@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Royale 21 — Free Online Blackjack</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Navigation & Wallet HUD -->
+    <header class="top-hud">
+      <div class="brand">
+        <div class="brand-emblem" aria-hidden="true">21</div>
+        <div class="brand-copy">
+          <div class="brand-title-row">
+            <h1>Royale 21</h1>
+            <span class="badge-python">BlackJack.py</span>
+          </div>
+          <p class="brand-subtitle" data-i18n="brandSubtitle">Free-to-Play Virtual Coins</p>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <div class="wallet-group">
+          <div class="coin-pill" title="Free virtual coins">
+            <span class="coin-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+                <circle cx="12" cy="12" r="10" fill="url(#coinGrad)" stroke="#fce38a" stroke-width="1.5"/>
+                <circle cx="12" cy="12" r="7" stroke="#996515" stroke-width="1" stroke-dasharray="2 2"/>
+                <text x="12" y="15.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#5c3a00">C</text>
+                <defs>
+                  <linearGradient id="coinGrad" x1="2" y1="2" x2="22" y2="22">
+                    <stop offset="0%" stop-color="#ffe066"/>
+                    <stop offset="100%" stop-color="#d4941a"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </span>
+            <span id="coinBalance" class="coin-balance">1,000</span>
+            <span id="coinDelta" class="coin-delta" aria-live="polite"></span>
+          </div>
+
+          <button id="claimCoinsBtn" class="btn-free-coins" type="button">
+            <span class="btn-dot" aria-hidden="true"></span>
+            <span id="claimCoinsLabel">+250 Bonus</span>
+          </button>
+        </div>
+
+        <div class="utility-buttons">
+          <button id="langToggleBtn" class="btn-icon-text" type="button" aria-label="Switch language">
+            <span id="langBadge">EN</span>
+          </button>
+          <button id="soundToggleBtn" class="btn-icon" type="button" aria-label="Toggle sound">
+            <svg id="soundOnIcon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+            </svg>
+            <svg id="soundOffIcon" class="hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <line x1="23" y1="9" x2="17" y2="15"/>
+              <line x1="17" y1="9" x2="23" y2="15"/>
+            </svg>
+          </button>
+          <button id="leaderboardBtn" class="btn-icon" type="button" aria-label="Leaderboard and stats">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+              <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+              <path d="M4 22h16"/>
+              <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+              <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+              <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+            </svg>
+          </button>
+          <button id="settingsBtn" class="btn-icon" type="button" aria-label="Rules and profile">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Casino Felt Table -->
+    <main class="table-stage">
+      <div class="table-rail">
+        <div class="table-felt">
+          <div class="felt-watermark" aria-hidden="true">
+            <span id="feltRuleText">BLACKJACK PAYS 3 TO 2 • DEALER STANDS ON 17</span>
+          </div>
+
+          <!-- Dealer Area -->
+          <section class="hand-zone dealer-zone" aria-label="Dealer hand">
+            <div class="zone-header">
+              <span class="zone-label" data-i18n="dealerLabel">DEALER</span>
+              <span id="dealerScorePill" class="score-pill hidden">0</span>
+            </div>
+            <div id="dealerCards" class="cards-row empty-slot">
+              <div class="card-placeholder" data-i18n="waitingDeal">Cards dealt here</div>
+            </div>
+          </section>
+
+          <!-- Center Status / Outcome Banner -->
+          <div class="table-banner-wrap">
+            <div id="tableBanner" class="table-banner banner-neutral" aria-live="polite">
+              Place your bet with the chips below
+            </div>
+          </div>
+
+          <!-- Player Area -->
+          <section class="player-zone" aria-label="Player hands">
+            <div id="playerHandsContainer" class="player-hands-grid">
+              <div class="player-hand-box">
+                <div class="zone-header">
+                  <span class="zone-label" id="playerNickLabel">PLAYER</span>
+                  <span class="score-pill hidden">0</span>
+                </div>
+                <div class="cards-row empty-slot">
+                  <div class="card-placeholder" data-i18n="yourCards">Your hand</div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Betting & Action Controls -->
+    <footer class="control-dock">
+      <!-- Betting Controls -->
+      <div id="bettingControls" class="controls-panel">
+        <div class="bet-summary">
+          <span class="bet-caption" data-i18n="currentBet">Your Bet</span>
+          <div class="bet-amount-display">
+            <span id="stagedBetValue">10</span>
+            <span class="bet-unit" data-i18n="coinsUnit">coins</span>
+          </div>
+          <span id="ruleBadge" class="mode-pill">3:2 Casino</span>
+        </div>
+
+        <div class="chips-rack" role="group" aria-label="Betting chips">
+          <button class="chip chip-5" data-chip="5" type="button">5</button>
+          <button class="chip chip-10" data-chip="10" type="button">10</button>
+          <button class="chip chip-25" data-chip="25" type="button">25</button>
+          <button class="chip chip-50" data-chip="50" type="button">50</button>
+          <button class="chip chip-100" data-chip="100" type="button">100</button>
+        </div>
+
+        <div class="bet-actions">
+          <button id="clearBetBtn" class="btn-secondary" type="button" data-i18n="clearBtn">Clear</button>
+          <button id="doubleBetBtn" class="btn-secondary" type="button">2×</button>
+          <button id="maxBetBtn" class="btn-secondary" type="button" data-i18n="maxBtn">Max</button>
+          <button id="dealBtn" class="btn-primary btn-deal" type="button" data-i18n="dealBtn">Deal</button>
+        </div>
+      </div>
+
+      <!-- Playing Controls -->
+      <div id="playingControls" class="controls-panel hidden">
+        <div class="action-buttons">
+          <button id="hitBtn" class="btn-action btn-hit" type="button">
+            <span data-i18n="hitBtn">Hit</span>
+            <kbd>H</kbd>
+          </button>
+          <button id="standBtn" class="btn-action btn-stand" type="button">
+            <span data-i18n="standBtn">Stand</span>
+            <kbd>S</kbd>
+          </button>
+          <button id="doubleBtn" class="btn-action btn-double" type="button">
+            <span data-i18n="doubleBtn">Double</span>
+            <kbd>D</kbd>
+          </button>
+          <button id="splitBtn" class="btn-action btn-split" type="button">
+            <span data-i18n="splitBtn">Split</span>
+            <kbd>P</kbd>
+          </button>
+        </div>
+      </div>
+
+      <p class="footer-note" data-i18n="footerNote">
+        100% Free-to-Play Virtual Coins • No Real Money • Powered by your BlackJack.py engine
+      </p>
+    </footer>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Rules & Settings Modal -->
+  <div id="settingsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="settingsTitle" data-i18n="settingsTitle">Table Settings &amp; Rules</h2>
+        <button class="modal-close" data-close-modal="settingsModal" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="nicknameInput" data-i18n="nicknameLabel">Player Nickname (for Leaderboard)</label>
+          <div class="inline-form">
+            <input id="nicknameInput" type="text" maxlength="20" minlength="2" autocomplete="off" />
+            <button id="saveNicknameBtn" class="btn-primary" type="button" data-i18n="saveBtn">Save</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <span class="group-label" data-i18n="ruleModeLabel">Game Rules Mode</span>
+          <div class="rule-cards">
+            <label class="rule-option">
+              <input type="radio" name="ruleMode" value="casino" />
+              <div>
+                <strong data-i18n="casinoModeTitle">Casino Polish (3:2 Blackjack)</strong>
+                <p data-i18n="casinoModeDesc">Natural 2-card Blackjack pays 3:2. Dealer checks for Blackjack immediately.</p>
+              </div>
+            </label>
+            <label class="rule-option">
+              <input type="radio" name="ruleMode" value="classic" />
+              <div>
+                <strong data-i18n="classicModeTitle">Classic BlackJack.py (1:1)</strong>
+                <p data-i18n="classicModeDesc">Exact 1:1 payouts from your original Python script. Dealer draws if you have a valid hand.</p>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="rules-summary">
+          <h3 data-i18n="howToPlayTitle">How Free Coins &amp; Blackjack Work</h3>
+          <ul id="rulesList"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats & Leaderboard Modal -->
+  <div id="leaderboardModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="leaderboardTitle">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <h2 id="leaderboardTitle" data-i18n="leaderboardTitle">Your Stats &amp; Top Players</h2>
+        <button class="modal-close" data-close-modal="leaderboardModal" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="stats-grid" id="personalStatsGrid"></div>
+
+        <div class="split-columns">
+          <section class="panel-box">
+            <h3 data-i18n="topPlayersTitle">Top Free-Coin Players</h3>
+            <div id="leaderboardList" class="list-table"></div>
+          </section>
+          <section class="panel-box">
+            <h3 data-i18n="recentHandsTitle">Recent Hands</h3>
+            <div id="historyList" class="list-table"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
