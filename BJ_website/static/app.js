@@ -598,7 +598,16 @@
 
   function getActiveCoins(data) {
     if (!data) return 0;
-    return data.player ? data.player.coins : data.economy.starting_coins;
+    const coins = data.player ? data.player.coins : data.economy.starting_coins;
+    if (
+      state.isRevealing &&
+      data.round &&
+      data.round.phase === "finished" &&
+      data.round.round_id !== state.lastRoundIdSettled
+    ) {
+      return Math.max(0, coins - Number(data.round.total_payout || 0));
+    }
+    return coins;
   }
 
   function getActiveNickname(data) {
@@ -957,9 +966,11 @@
 
     const btn = el.claimCoinsBtn;
     btn.classList.remove("rescue-pulse");
-    const lockedByRound = round && (round.phase === "playing" || round.phase === "insurance");
+    const lockedByRound =
+      state.isRevealing ||
+      (round && (round.phase === "playing" || round.phase === "insurance"));
 
-    if (economy.can_rescue) {
+    if (!state.isRevealing && economy.can_rescue) {
       btn.disabled = false;
       btn.classList.add("rescue-pulse");
       el.claimCoinsLabel.textContent = t().rescueBtn;
@@ -1996,8 +2007,17 @@
 
   async function handleMove(endpoint, payload = null) {
     const isDoubleDown = endpoint === "/api/game/double";
+    const isSplit = endpoint === "/api/game/split";
     const wasFaceDown = isDoubleDown && state.doubleFaceDown;
+    let extraWager = 0;
+    if ((isDoubleDown || isSplit) && state.data && state.data.round) {
+      const active = state.data.round.hands[state.data.round.active_hand_index];
+      if (active) extraWager = Number(active.bet || 0);
+    }
     await runAction(async () => {
+      if (extraWager > 0) {
+        showCoinDelta(-extraWager);
+      }
       sfx.card(1.05);
       const next = await api(endpoint, "POST", payload || {});
       applyServerState(next, true, wasFaceDown);
